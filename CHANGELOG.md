@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
+## [1.3.9] - 2026-12-14
+
+### Fixed
+
+- Custom Plugin: Trustpilot compliance (Trustpilot brand-guidelines notice, 14 Dec). On the free plan the TrustScore, star rating and review count may not be shown on the site. Home hero line and the testimonials pill now read "Read our reviews on Trustpilot" (plain link, house orange, no score and no ★).
+- Custom Plugin: Home press quote (Duncan Craig). The single large quote mark above the text is replaced by matching large opening “ and closing ” marks around the quote, same Georgia style and colour (90px on desktop, scaling down to 60px on phones). Marks are `aria-hidden`.
+
+### Removed
+
+- Custom Plugin: "Trustpilot score" field (`btl_trustpilot_score`) from Site-wide Settings → Reviews, so a score can't be re-added. The Trustpilot link field stays, with guidance text. Seeder no longer sets the score.
+
+### Update
+
+- Custom Plugin: version bumped to 1.4.5.
+
 ## [1.3.8] - 2026-11-24
 
 ### Fixed

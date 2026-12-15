@@ -66,9 +66,12 @@ acf_add_local_field_group([
                'instructions' => 'Your exact current number of Google reviews, digits only (e.g. 54). This is what drives the ★ star rating in search results, so keep it matching your real Google total. The "Google review count" field above ("50+") is only the on-page display text and is never used for schema.']),
         btl_f('btl_google_url',      'Google reviews link', 'url',
               ['default_value' => 'https://share.google/QUETiLFrIFNpZxGsX']),
-        btl_f('btl_trustpilot_score','Trustpilot score', 'text', ['default_value' => '4.5']),
+        /* v1.4.5: "Trustpilot score" field removed. On Trustpilot's free plan the
+           TrustScore, star rating and review count may not be shown on the site,
+           so the templates only ever output a "Read our reviews on Trustpilot" link. */
         btl_f('btl_trustpilot_url',  'Trustpilot link', 'url',
-              ['default_value' => 'https://uk.trustpilot.com/review/boxingtrainer.london']),
+              ['default_value' => 'https://uk.trustpilot.com/review/boxingtrainer.london',
+               'instructions' => 'Link to your Trustpilot profile. Shown as "Read our reviews on Trustpilot". Do not add your Trustpilot score, stars or review count anywhere on the site unless you move to a paid Trustpilot plan and use their official widget.']),
 
         /* Moved here from group_btl_home_2026 in v1.1.2.
            Field keys are unchanged (field_btl_nav_links and its sub-fields), so

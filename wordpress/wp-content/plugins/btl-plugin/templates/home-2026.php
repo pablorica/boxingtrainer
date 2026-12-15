@@ -45,8 +45,9 @@ require BTL_HP_PATH . 'templates/parts/header.php';
       <span><span class="stars">★★★★★</span> <b><?php echo $e($opt('btl_google_score')); ?></b>
         from <?php echo $e($opt('btl_google_count')); ?> Google Reviews —
         <a href="<?php echo $u($opt('btl_google_url')); ?>">read verified feedback</a></span>
-      <span><b><?php echo $e($opt('btl_trustpilot_score')); ?></b> on
-        <a href="<?php echo $u($opt('btl_trustpilot_url')); ?>">Trustpilot</a></span>
+      <?php /* Trustpilot: link only — no score, stars or review count (Trustpilot
+               brand guidelines: free-plan businesses may not display them). */ ?>
+      <span><a href="<?php echo $u($opt('btl_trustpilot_url')); ?>">Read our reviews on Trustpilot</a></span>
     </div>
   </div>
 </div>
@@ -192,8 +193,7 @@ require BTL_HP_PATH . 'templates/parts/header.php';
 <!-- PRESS QUOTE -->
 <section class="quote-sec" id="daily-express-quote">
   <div class="wrap">
-    <span class="qmark">"</span>
-    <blockquote><?php echo $e(get_field('btl_quote_main')); ?> <em><?php echo $e(get_field('btl_quote_accent')); ?></em></blockquote>
+    <blockquote><span class="qmark qmark-open" aria-hidden="true">&ldquo;</span><?php echo $e(get_field('btl_quote_main')); ?> <em><?php echo $e(get_field('btl_quote_accent')); ?></em><span class="qmark qmark-close" aria-hidden="true">&rdquo;</span></blockquote>
     <cite><b><?php echo $e(get_field('btl_quote_name')); ?></b> — <?php echo $e(get_field('btl_quote_source')); ?></cite>
   </div>
 </section>
@@ -221,7 +221,7 @@ require BTL_HP_PATH . 'templates/parts/header.php';
     <?php endif; ?>
     <div class="proof-links">
       <a class="pill-link" href="<?php echo $u($opt('btl_google_url')); ?>">★ <?php echo $e($opt('btl_google_score')); ?> · <?php echo $e($opt('btl_google_count')); ?> Google Reviews</a>
-      <a class="pill-link" href="<?php echo $u($opt('btl_trustpilot_url')); ?>">★ <?php echo $e($opt('btl_trustpilot_score')); ?> on Trustpilot</a>
+      <a class="pill-link" href="<?php echo $u($opt('btl_trustpilot_url')); ?>">Read our reviews on Trustpilot</a>
       <a class="pill-link" href="<?php echo $u(get_field('btl_success_url')); ?>">All success stories</a>
     </div>
     <p class="celebrity"><?php echo wp_kses((string) get_field('btl_celebrity_line'), ['b' => []]); ?></p>

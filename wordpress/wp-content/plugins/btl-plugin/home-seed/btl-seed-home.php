@@ -57,7 +57,6 @@ $O('btl_email','boxingtrainerlondon@icloud.com');
 $O('btl_booking_url','https://boxingtrainer.london/contact/');
 $O('btl_google_score','5.0');  $O('btl_google_count',52);
 $O('btl_google_url','https://share.google/QUETiLFrIFNpZxGsX');
-$O('btl_trustpilot_score','4.5');
 $O('btl_trustpilot_url','https://uk.trustpilot.com/review/boxingtrainer.london');
 
 /* ---------- header / hero ---------- */

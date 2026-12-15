@@ -175,7 +175,12 @@
   /* press quote */
   .quote-sec{background:var(--bg);border-top:1px solid var(--line);}
   .quote-sec .wrap{max-width:900px;text-align:center;}
-  .qmark{font-family:Georgia,serif;font-size:90px;line-height:.4;color:var(--accent);display:block;margin-bottom:26px;}
+  /* v1.4.5: same large Georgia marks, now opening + closing inside the quote.
+     line-height:0 keeps the 90px glyphs from stretching the text lines. */
+  .qmark{font-family:Georgia,serif;font-size:clamp(60px,9vw,90px);line-height:0;color:var(--accent);
+    display:inline-block;vertical-align:-.36em;}
+  .qmark-open{margin-right:.08em;}
+  .qmark-close{margin-left:.08em;}
   blockquote{font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(22px,3.2vw,34px);
     line-height:1.35;text-transform:none;letter-spacing:.3px;}
   blockquote em{color:var(--accent);font-style:normal;}
