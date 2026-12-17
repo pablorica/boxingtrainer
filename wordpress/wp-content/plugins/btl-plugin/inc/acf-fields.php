@@ -534,7 +534,7 @@ acf_add_local_field_group([
                 'Paste the full HTML for this page here. It renders automatically inside the site header and footer, '
                 . 'so start straight at your content (no &lt;html&gt;, &lt;head&gt; or &lt;body&gt; tags needed). '
                 . 'HTML only: &lt;script&gt;, &lt;style&gt; and &lt;link&gt; tags are removed for safety, so if you need to style '
-                . 'something use inline style="..." attributes. Use the AI prompt guide before generating HTML, so the output drops in cleanly.',
+                . 'something use inline style="..." attributes. YouTube iframes are supported with a standard HTTPS embed URL (www.youtube.com/embed/VIDEO_ID or www.youtube-nocookie.com/embed/VIDEO_ID, without query parameters). Do not add a remote thumbnail background; Complianz manages video consent and placeholders. Use the AI prompt guide before generating HTML, so the output drops in cleanly.',
         ]),
     ],
     'location' => [[[ 'param' => 'page_template', 'operator' => '==', 'value' => 'btl-html-template.php' ]]],

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BTL Site 2026
  * Description: Boxing Trainer London — 2026 page templates, content fields and assets. Theme-independent so it survives the future theme migration.
- * Version:     1.4.5
+ * Version:     1.4.6
  * Author:      Pablo Rica
  * Author URI:  https://codigo.co.uk/
  * Requires PHP: 8.0
@@ -16,7 +16,7 @@
 if (!defined('ABSPATH')) exit;
 
 
-define('BTL_HP_VERSION', '1.4.5');
+define('BTL_HP_VERSION', '1.4.6');
 define('BTL_HP_PATH', plugin_dir_path(__FILE__));
 define('BTL_HP_URL',  plugin_dir_url(__FILE__));
 
@@ -204,8 +204,8 @@ function btl_shared_text(string $field): string {
  * with inline style="" attributes. KSES still sanitises the style value itself,
  * strips on* event handlers and javascript: URLs.
  *
- * To allow embeds later (e.g. a YouTube/Maps iframe) this is the one place to
- * change — add an 'iframe' entry with an explicit src allowlist.
+ * YouTube iframes are permitted only when the HTML Tag Processor is available.
+ * Their src values are validated separately after KSES.
  */
 function btl_user_html_allowed_tags(): array {
     $tags = wp_kses_allowed_html('post');
@@ -216,7 +216,38 @@ function btl_user_html_allowed_tags(): array {
         $attrs['id']    = true;
     }
     unset($attrs);
+    // Never inherit a broader iframe allowlist from another plugin.
+    unset($tags['iframe']);
+    if (class_exists('WP_HTML_Tag_Processor')) {
+        $tags['iframe'] = array_fill_keys([
+            'src', 'title', 'width', 'height', 'style', 'class', 'id',
+            'allow', 'allowfullscreen', 'referrerpolicy', 'frameborder', 'loading',
+        ], true);
+    }
     return $tags;
+}
+
+/** Only canonical HTTPS YouTube video embeds; no query, fragment or credentials. */
+function btl_is_youtube_embed_src($src): bool {
+    return is_string($src) && preg_match(
+        '~\Ahttps://www\.youtube(?:-nocookie)?\.com/embed/[A-Za-z0-9_-]{11}\z~',
+        $src
+    ) === 1;
+}
+
+/** Neutralise untrusted iframe sources without reserialising the whole document. */
+function btl_validate_user_iframes(string $html): string {
+    if (!class_exists('WP_HTML_Tag_Processor')) return $html;
+
+    $processor = new WP_HTML_Tag_Processor($html);
+    while ($processor->next_tag('IFRAME')) {
+        if (!btl_is_youtube_embed_src($processor->get_attribute('src'))) {
+            // No remote navigation; also discard any alternative source.
+            $processor->remove_attribute('src');
+            $processor->remove_attribute('srcdoc');
+        }
+    }
+    return $processor->get_updated_html();
 }
 
 /**
@@ -231,11 +262,12 @@ function btl_user_html_allowed_tags(): array {
  *     meta, base, title, doctype) in case a full HTML document was pasted.
  *  3. wp_kses() against the allowlist above: keeps a safe HTML subset, sanitises
  *     inline styles, strips event handlers and dangerous protocols.
- *  4. do_shortcode() so genuine shortcodes still work (harmless if there are none).
+ *  4. Validate iframe sources against the YouTube-only policy.
+ *  5. do_shortcode() so genuine shortcodes still work (harmless if there are none).
  *
  * Combined with the containment CSS in html-template.css and the per-template
- * asset cleanup, whatever is pasted stays on its own page: it cannot load
- * scripts, leak global CSS into the site chrome, or affect any other page.
+ * asset cleanup, pasted HTML cannot directly include script tags or global CSS.
+ * Trusted YouTube embeds and registered shortcodes can load their own resources.
  */
 function btl_render_user_html(string $raw): string {
     if (trim($raw) === '') return '';
@@ -244,6 +276,8 @@ function btl_render_user_html(string $raw): string {
     $clean = preg_replace('#</?(?:html|head|body|link|meta|base|title|!doctype)\b[^>]*>#i', '', (string) $clean);
 
     $clean = wp_kses((string) $clean, btl_user_html_allowed_tags());
+
+    $clean = btl_validate_user_iframes($clean);
 
     return do_shortcode($clean);
 }

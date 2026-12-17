@@ -7,8 +7,8 @@
  *
  * The field is sanitised on output by btl_render_user_html(): <script>/<style>/<link>
  * are removed, inline styles are sanitised, event handlers stripped, shortcodes run.
- * So whatever is pasted cannot load scripts, bleed global CSS into the chrome, or
- * affect any other page. The containment CSS in assets/css/html-template.css keeps
+ * YouTube iframe sources are validated before shortcode expansion. Pasted script
+ * tags are blocked; trusted embeds and shortcodes can load resources. The containment CSS in assets/css/html-template.css keeps
  * it inside the page width on every screen size and gives unstyled content sensible,
  * on-brand defaults on the dark theme.
  *
