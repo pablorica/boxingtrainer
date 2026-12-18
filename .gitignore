@@ -180,6 +180,8 @@ wordpress/wp-content/themes/*
 # Plugins
 !wordpress/wp-content/plugins/btl-plugin
 
+# Mu-Plugins
+!wordpress/wp-content/mu-plugins/local-development-safety.php
 
 # Theme
 !wordpress/wp-content/themes/lpd-abcpersonal

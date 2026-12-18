@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.3.12] - 22026-12-18
+
+### Added
+
+ - **Mu Plugin: Local Development Safety** Prevents outgoing WordPress emails in local environments.
+
+
 ## [1.3.11] - 22026-12-18
 
 ### Added
