@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
+
+---
+
+## [1.3.11] - 22026-12-18
+
+### Added
+
+ - **Synchronisation of remote/local databases** A reusable, interactive Python CLI utility for copying a production WordPress database to a local Docker Compose development environment over SSH.
+
 ## [1.3.10] - 2026-12-17
 
 - Custom plugin: Add secure YouTube iframe support to HTML template

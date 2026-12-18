@@ -3,7 +3,7 @@
 A clean slate Wordpress theme template with Bootstrap(5). Based in WP theme LPD ABCPersonal (https://themesinfo.com/wp-theme-lpd-abcpersonal-ewuv)
 
 
-[![version](https://img.shields.io/badge/version-1.3.10-green.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-1.3.11-green.svg)](https://semver.org)
 
 
 ## Plugin Compressor 
@@ -222,6 +222,16 @@ add_action('wp_head', function () {
 * Fonts load with `font-display: swap`; only one above-the-fold preload.
 * Initial render blocked by ≤1 CSS file (plus inline critical).
 
+
+---
+
+##  Synchronisation of remote/local databases
+
+A reusable, interactive Python CLI utility for copying a production WordPress database to a local Docker Compose development environment over SSH.
+
+[WP Database Sync](docs/WP_Database_Sync.md)
+
+---
 
 ## Copyright and License
 

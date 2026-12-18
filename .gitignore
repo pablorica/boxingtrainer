@@ -168,6 +168,8 @@ wordpress/wp-content/themes/*
 #!docker-compose.yml
 #!Caddyfile
 
+# Database tools
+!wp_db_sync.py
 
 # Wordpress: track these mu-plugins, plugins, and themes
 
