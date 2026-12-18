@@ -231,6 +231,8 @@ A reusable, interactive Python CLI utility for copying a production WordPress da
 
 [WP Database Sync](docs/WP_Database_Sync.md)
 
+ - `python3 wp_db_sync.py wp_db_sync.ini`
+
 ---
 
 ## Copyright and License
